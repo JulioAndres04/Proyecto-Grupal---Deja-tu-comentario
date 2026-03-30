@@ -35,51 +35,60 @@ $total = count($comentarios);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deja tu comentario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <nav>
-        <ul id="menu">
-            <li><a href="#" class="activo">Inicio</a></li>
-            <li><a href="#">Tiendas</a></li>
-            <li><a href="#">Categorías</a></li>
-            <li><a href="#">Ofertas</a></li>
-            <li><a href="#">Contactos</a></li>
-        </ul>
+    <!-- Navbar con Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="#" class="nav-link active bg-danger rounded">Inicio</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Tiendas</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Categorías</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Ofertas</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Contactos</a></li>
+            </ul>
+        </div>
     </nav>
 
-    <div id="contenido">
-        <h1>Su opinión es importante</h1>
+    <!-- Contenido principal -->
+    <div class="container mt-4" style="max-width: 700px;">
+        <h1 class="text-center mb-4">Su opinión es importante</h1>
 
         <form id="formComentario" action="index.php" method="POST">
-            <label for="nombre">Su nombre</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Su nombre">
+            <div class="mb-3">
+                <label for="nombre" class="form-label fw-bold">Su nombre</label>
+                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Su nombre">
+            </div>
 
-            <label for="comentario">Comentario</label>
-            <textarea id="comentario" name="comentario" rows="5" placeholder="Escriba su comentario..."></textarea>
+            <div class="mb-3">
+                <label for="comentario" class="form-label fw-bold">Comentario</label>
+                <textarea id="comentario" name="comentario" class="form-control" rows="5" placeholder="Escriba su comentario..."></textarea>
+            </div>
 
-            <button type="submit">Enviar</button>
+            <button type="submit" class="btn btn-primary">Enviar</button>
         </form>
 
-        <p id="contador"><?php echo $total; ?> comentario<?php echo $total != 1 ? 's' : ''; ?></p>
+        <span class="badge bg-info text-dark mt-4 d-inline-block fs-6"><?php echo $total; ?> comentario<?php echo $total != 1 ? 's' : ''; ?></span>
 
-        <h2>Comentarios recibidos</h2>
+        <h2 class="mt-4 pb-2 border-bottom">Comentarios recibidos</h2>
 
         <?php if ($total == 0): ?>
-            <p class="vacio">No hay comentarios todavía.</p>
+            <p class="text-muted fst-italic mt-2">No hay comentarios todavía.</p>
         <?php endif; ?>
 
         <?php foreach ($comentarios as $c): ?>
-            <div class="comentario">
-                <p><b>Nombre:</b> <?php echo $c['nombre']; ?></p>
-                <p><b>Comentario:</b> <?php echo $c['comentario']; ?></p>
+            <div class="comentario p-3 mb-2 rounded">
+                <p class="mb-1"><b>Nombre:</b> <?php echo $c['nombre']; ?></p>
+                <p class="mb-0"><b>Comentario:</b> <?php echo $c['comentario']; ?></p>
             </div>
         <?php endforeach; ?>
     </div>
 
-    <footer>
-        <p>Proyecto Grupal - Deja tu comentario © 2026</p>
+    <footer class="bg-dark text-secondary text-center py-3 mt-5">
+        <p class="mb-0">Proyecto Grupal - Deja tu comentario &copy; 2026</p>
     </footer>
 
     <script src="js/validacion.js"></script>
