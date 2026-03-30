@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #333;
+}
+
+/* Menu */
+nav {
+    background: #222;
+}
+
+#menu {
+    list-style: none;
+    display: flex;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+#menu a {
+    display: block;
+    padding: 14px 20px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+#menu a:hover {
+    background: #444;
+    color: #fff;
+}
+
+#menu a.activo {
+    background: #e53935;
+    color: #fff;
+}
+
+/* Contenido */
+#contenido {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+/* Formulario */
+form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+form input[type="text"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+form button {
+    margin-top: 15px;
+    padding: 10px 30px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1565c0;
+}
+
+/* Contador */
+#contador {
+    margin-top: 25px;
+    padding: 8px 14px;
+    background: #e3f2fd;
+    display: inline-block;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #1565c0;
+}
+
+/* Comentarios */
+h2 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ddd;
+}
+
+.comentario {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+}
+
+.comentario p {
+    margin: 3px 0;
+}
+
+.vacio {
+    color: #999;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: #999;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    #menu a {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+    h1 {
+        font-size: 1.4em;
+    }
+    form button {
+        width: 100%;
+    }
+}
